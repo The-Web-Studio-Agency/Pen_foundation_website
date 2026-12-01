@@ -350,9 +350,14 @@
     margin-top: -0.75rem;
   }
 
+  /* One column that can never grow past the panel, whatever is inside it. */
   .results {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     padding: 0.5rem 1.25rem 1.25rem;
+  }
+  .results > * {
+    min-width: 0;
   }
 
   /* The three results as rows: label on the left, figure on the right. */
@@ -415,9 +420,23 @@
     color: rgba(255, 255, 255, 0.6);
   }
 
-  .cta {
+  /* The shared button never wraps; here its label may, so it always fits.
+     (.results .cta outranks .btn whatever order the stylesheets load in.) */
+  .results .cta {
     justify-self: stretch;
     justify-content: space-between;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+  }
+  .results .cta > span:first-child {
+    min-width: 0;
+  }
+  .value {
+    overflow-wrap: break-word;
+  }
+  .card dd {
+    min-width: 0;
   }
 
   .basisFold {
